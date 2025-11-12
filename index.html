@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test.AI - AI Customer Service Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: #2563eb;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            background: white;
+            color: #2563eb;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn-signin {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .btn-signup {
+            background: white;
+            color: #2563eb;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 60px;
+            left: 0;
+            right: 0;
+            background: #2563eb;
+            padding: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 999;
+        }
+
+        .mobile-nav.active {
+            display: block;
+        }
+
+        .mobile-nav a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .hero {
+            padding: 150px 2rem 100px;
+            background: linear-gradient(180deg, #f9fafb 0%, white 100%);
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #2563eb, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            color: #6b7280;
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+            color: white;
+            box-shadow: 0 4px 15px rgba(37,99,235,0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #2563eb;
+            border: 2px solid #2563eb;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat h3 {
+            font-size: 2.5rem;
+            color: #111827;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat p {
+            color: #6b7280;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-illustration {
+            width: 100%;
+            max-width: 700px;
+            animation: gentleFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-10px) rotate(1deg); }
+            50% { transform: translateY(-15px) rotate(-1deg); }
+            75% { transform: translateY(-8px) rotate(0.5deg); }
+        }
+
+        .testimonial-card {
+            position: absolute;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            max-width: 300px;
+        }
+
+        .testimonial-card.top {
+            top: 50px;
+            left: -50px;
+            animation: cardFloat1 4s ease-in-out infinite;
+        }
+
+        .testimonial-card.bottom {
+            bottom: 100px;
+            right: -50px;
+            animation: cardFloat2 4s ease-in-out infinite;
+        }
+
+        @keyframes cardFloat1 {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes cardFloat2 {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .testimonial-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #3b82f6, #60a5fa);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .stars {
+            color: #fbbf24;
+        }
+
+        .features {
+            padding: 100px 2rem;
+            background: white;
+        }
+
+        .features-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: #6b7280;
+        }
+
+        .features-cta {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .features-cta h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing {
+            padding: 100px 2rem;
+            background: linear-gradient(180deg, white 0%, #f9fafb 100%);
+        }
+
+        .pricing-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .pricing-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .pricing-header h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .pricing-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            position: relative;
+        }
+
+        .pricing-card.popular {
+            border: 4px solid #2563eb;
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ef4444;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 0.875rem;
+        }
+
+        .pricing-card h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: #6b7280;
+        }
+
+        .pricing-subtitle {
+            color: #6b7280;
+            font-size: 0.875rem;
+            margin-bottom: 2rem;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .features-list li {
+            padding: 0.5rem 0;
+            display: flex;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .features-list li::before {
+            content: '✓';
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        .cta {
+            padding: 100px 2rem;
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+            color: white;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .btn-white {
+            background: white;
+            color: #2563eb;
+        }
+
+        .btn-outline-white {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        footer {
+            background: #0a1628;
+            color: #9ca3af;
+            padding: 80px 30px 30px;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+            padding-bottom: 60px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .footer-logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #3b82f6, #60a5fa);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .footer-brand p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-column h4 {
+            color: white;
+            font-size: 16px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column a {
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .footer-bottom-links a {
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+            }
+            .pricing-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .footer-top {
+                grid-template-columns: 1fr 1fr;
+            }
+            nav, .auth-buttons {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+            }
+            .hero {
+                padding: 120px 1.5rem 80px;
+            }
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            .hero-buttons {
+                flex-direction: column;
+            }
+            .features-grid, .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+            .testimonial-card {
+                display: none;
+            }
+            .footer-top {
+                grid-template-columns: 1fr;
+            }
+            .footer-bottom {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <span class="logo-icon">💬</span>
+            Test.AI
+        </div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#fitur">Fitur</a>
+            <a href="#harga">Harga</a>
+            <a href="#enterprise">Enterprise</a>
+        </nav>
+        <div class="auth-buttons">
+            <a class="btn-signin" href="#">Log in</a>
+            <a class="btn-signup" href="#">Daftar</a>
+        </div>
+        <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+    </header>
+
+    <div class="mobile-nav" id="mobileNav">
+        <a href="#home" onclick="toggleMenu()">Home</a>
+        <a href="#fitur" onclick="toggleMenu()">Fitur</a>
+        <a href="#harga" onclick="toggleMenu()">Harga</a>
+        <a href="#">Log in</a>
+        <a href="#">Daftar</a>
+    </div>
+
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Scale Up Penjualan & Layani Pelanggan 24/7 Dengan <span class="highlight">AI Agents</span></h1>
+                <p>Hemat Ratusan Jam dan Puluhan Juta & Tingkatkan Closing Rate Sampai 30% Dengan Omnichannel CRM + AI Agent</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn btn-primary">💬 Konsultasi Dengan Kami</a>
+                    <a href="#" class="btn btn-secondary">Daftar Sekarang</a>
+                </div>
+                <p style="font-size: 0.875rem; color: #6b7280;">+Free Training & Full Sales Support</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <h3>5.000.000+</h3>
+                        <p>Interaksi Pelanggan</p>
+                    </div>
+                    <div class="stat">
+                        <h3>3.000+</h3>
+                        <p>Bisnis</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <svg class="hero-illustration" viewBox="0 0 500 500" preserveAspectRatio="xMidYMid meet">
+                    <defs>
+                        <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#2563eb;stop-opacity:1">
+                                <animate attributeName="stop-color" values="#2563eb;#3b82f6;#2563eb" dur="3s" repeatCount="indefinite"/>
+                            </stop>
+                            <stop offset="100%" style="stop-color:#60a5fa;stop-opacity:1">
+                                <animate attributeName="stop-color" values="#60a5fa;#93c5fd;#60a5fa" dur="3s" repeatCount="indefinite"/>
+                            </stop>
+                        </linearGradient>
+                        <linearGradient id="grad2" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" style="stop-color:#3b82f6"/>
+                            <stop offset="100%" style="stop-color:#1e40af"/>
+                        </linearGradient>
+                        <filter id="glow">
+                            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                            <feMerge>
+                                <feMergeNode in="coloredBlur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    
+                    <!-- Background circles -->
+                    <circle cx="250" cy="250" r="200" fill="url(#grad1)" opacity="0.1">
+                        <animate attributeName="r" values="200;220;200" dur="4s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="250" cy="250" r="150" fill="url(#grad1)" opacity="0.15">
+                        <animate attributeName="r" values="150;170;150" dur="3s" repeatCount="indefinite"/>
+                    </circle>
+                    
+                    <!-- AI Brain/Network -->
+                    <g transform="translate(250, 180)">
+                        <!-- Central brain icon -->
+                        <circle cx="0" cy="0" r="45" fill="url(#grad2)" filter="url(#glow)">
+                            <animate attributeName="opacity" values="1;0.8;1" dur="2s" repeatCount="indefinite"/>
+                        </circle>
+                        
+                        <!-- Neural network nodes -->
+                        <circle cx="-70" cy="-30" r="12" fill="#60a5fa">
+                            <animate attributeName="r" values="12;15;12" dur="2.5s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="70" cy="-30" r="12" fill="#60a5fa">
+                            <animate attributeName="r" values="12;15;12" dur="2.5s" begin="0.5s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="-70" cy="40" r="12" fill="#60a5fa">
+                            <animate attributeName="r" values="12;15;12" dur="2.5s" begin="1s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="70" cy="40" r="12" fill="#60a5fa">
+                            <animate attributeName="r" values="12;15;12" dur="2.5s" begin="1.5s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="0" cy="-70" r="12" fill="#60a5fa">
+                            <animate attributeName="r" values="12;15;12" dur="2.5s" begin="2s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="0" cy="70" r="12" fill="#60a5fa">
+                            <animate attributeName="r" values="12;15;12" dur="2.5s" begin="0.3s" repeatCount="indefinite"/>
+                        </circle>
+                        
+                        <!-- Connecting lines with animation -->
+                        <line x1="-70" y1="-30" x2="0" y2="0" stroke="#3b82f6" stroke-width="2" opacity="0.5">
+                            <animate attributeName="opacity" values="0.3;0.8;0.3" dur="2s" repeatCount="indefinite"/>
+                        </line>
+                        <line x1="70" y1="-30" x2="0" y2="0" stroke="#3b82f6" stroke-width="2" opacity="0.5">
+                            <animate attributeName="opacity" values="0.3;0.8;0.3" dur="2s" begin="0.5s" repeatCount="indefinite"/>
+                        </line>
+                        <line x1="-70" y1="40" x2="0" y2="0" stroke="#3b82f6" stroke-width="2" opacity="0.5">
+                            <animate attributeName="opacity" values="0.3;0.8;0.3" dur="2s" begin="1s" repeatCount="indefinite"/>
+                        </line>
+                        <line x1="70" y1="40" x2="0" y2="0" stroke="#3b82f6" stroke-width="2" opacity="0.5">
+                            <animate attributeName="opacity" values="0.3;0.8;0.3" dur="2s" begin="1.5s" repeatCount="indefinite"/>
+                        </line>
+                        <line x1="0" y1="-70" x2="0" y2="0" stroke="#3b82f6" stroke-width="2" opacity="0.5">
+                            <animate attributeName="opacity" values="0.3;0.8;0.3" dur="2s" begin="2s" repeatCount="indefinite"/>
+                        </line>
+                        <line x1="0" y1="70" x2="0" y2="0" stroke="#3b82f6" stroke-width="2" opacity="0.5">
+                            <animate attributeName="opacity" values="0.3;0.8;0.3" dur="2s" begin="0.3s" repeatCount="indefinite"/>
+                        </line>
+                        
+                        <!-- AI Icon in center -->
+                        <text x="0" y="8" font-size="30" fill="white" text-anchor="middle" font-weight="bold" font-family="Arial">AI</text>
+                    </g>
+                    
+                    <!-- Floating data particles -->
+                    <g opacity="0.6">
+                        <circle cx="150" cy="300" r="4" fill="#3b82f6">
+                            <animateTransform attributeName="transform" type="translate" values="0,0; 20,-30; 0,0" dur="4s" repeatCount="indefinite"/>
+                            <animate attributeName="opacity" values="0.6;1;0.6" dur="4s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="350" cy="320" r="4" fill="#60a5fa">
+                            <animateTransform attributeName="transform" type="translate" values="0,0; -25,-35; 0,0" dur="5s" repeatCount="indefinite"/>
+                            <animate attributeName="opacity" values="0.6;1;0.6" dur="5s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="200" cy="380" r="4" fill="#93c5fd">
+                            <animateTransform attributeName="transform" type="translate" values="0,0; 15,-40; 0,0" dur="4.5s" repeatCount="indefinite"/>
+                            <animate attributeName="opacity" values="0.6;1;0.6" dur="4.5s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="300" cy="360" r="4" fill="#3b82f6">
+                            <animateTransform attributeName="transform" type="translate" values="0,0; -20,-30; 0,0" dur="3.5s" repeatCount="indefinite"/>
+                            <animate attributeName="opacity" values="0.6;1;0.6" dur="3.5s" repeatCount="indefinite"/>
+                        </circle>
+                    </g>
+                    
+                    <!-- Chat bubbles -->
+                    <g transform="translate(180, 320)">
+                        <rect x="0" y="0" width="80" height="50" rx="15" fill="white" stroke="#3b82f6" stroke-width="2" opacity="0.9">
+                            <animate attributeName="y" values="0;-5;0" dur="3s" repeatCount="indefinite"/>
+                        </rect>
+                        <circle cx="25" cy="25" r="4" fill="#3b82f6">
+                            <animate attributeName="opacity" values="1;0.3;1" dur="1.5s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="40" cy="25" r="4" fill="#3b82f6">
+                            <animate attributeName="opacity" values="1;0.3;1" dur="1.5s" begin="0.3s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="55" cy="25" r="4" fill="#3b82f6">
+                            <animate attributeName="opacity" values="1;0.3;1" dur="1.5s" begin="0.6s" repeatCount="indefinite"/>
+                        </circle>
+                    </g>
+                    
+                    <g transform="translate(240, 350)">
+                        <rect x="0" y="0" width="80" height="50" rx="15" fill="#2563eb" opacity="0.9">
+                            <animate attributeName="y" values="0;-5;0" dur="3s" begin="0.5s" repeatCount="indefinite"/>
+                        </rect>
+                        <line x1="20" y1="20" x2="60" y2="20" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="20" y1="30" x2="50" y2="30" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                    </g>
+                    
+                    <!-- Digital elements -->
+                    <g opacity="0.3">
+                        <text x="120" y="150" font-size="14" fill="#2563eb" font-family="monospace">101010</text>
+                        <text x="330" y="170" font-size="14" fill="#3b82f6" font-family="monospace">110110</text>
+                        <text x="380" y="250" font-size="14" fill="#60a5fa" font-family="monospace">010101</text>
+                    </g>
+                </svg>
+                <div class="testimonial-card top">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">C</div>
+                        <div>
+                            <strong>Chika</strong>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                    </div>
+                    <p>Thanks Test, timku udah ga perlu lembur lagi!</p>
+                </div>
+                <div class="testimonial-card bottom">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar" style="background: #10b981;">F</div>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                    <p>suka akurasi lain karna customer dikasirin Test!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="fitur">
+        <div class="features-container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: #dbeafe; color: #2563eb;">📊</div>
+                    <h3>CRM</h3>
+                    <p>Kelola semua percakapan dalam satu dashboard terintegrasi.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: #dbeafe; color: #2563eb;">🎫</div>
+                    <h3>Ticketing</h3>
+                    <p>Tindak lanjuti konsumen dengan sistem ticketing yang fleksibel.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: #dbeafe; color: #2563eb;">🔄</div>
+                    <h3>System Integration</h3>
+                    <p>Integrasikan Test dengan sistem bisnismu.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: #dbeafe; color: #2563eb;">👥</div>
+                    <h3>Multi Agent</h3>
+                    <p>Monitoring banyak agen dan kolaborasi antar tim.</p>
+                </div>
+            </div>
+            <div class="features-cta">
+                <h2>Customer Service Super App <span class="highlight">untuk melayani pelanggan anda</span></h2>
+                <p style="font-size: 1.25rem; color: #6b7280; margin-bottom: 2rem;">Semua fitur yang anda butuhkan untuk melayani pelanggan sudah kami sediakan.</p>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="#" class="btn btn-primary">💬 Konsultasi</a>
+                    <a href="#" class="btn btn-secondary">Daftar</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing" id="harga">
+        <div class="pricing-container">
+            <div class="pricing-header">
+                <h2>Pilih Paket Terbaik untuk Bisnis Anda</h2>
+                <p style="font-size: 1.25rem; color: #6b7280;">Hemat hingga jutaan rupiah dengan AI automation</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Pro</h3>
+                    <div class="price">Rp 1.499K <span>/month</span></div>
+                    <p class="pricing-subtitle">Setara 1-2 Admin Tambahan</p>
+                    <ul class="features-list">
+                        <li>3.000 Maximum Active Users</li>
+                        <li>5 Human Agents</li>
+                        <li>Unlimited AI Agents</li>
+                        <li>15.000 AI Responses</li>
+                    </ul>
+                    <a href="#" class="btn btn-secondary" style="width: 100%; text-align: center;">Daftar</a>
+                </div>
+                <div class="pricing-card popular">
+                    <span class="popular-badge">Popular</span>
+                    <h3 style="color: #2563eb;">Business</h3>
+                    <div class="price">Rp 3.799K <span>/month</span></div>
+                    <p class="pricing-subtitle">Setara 3-5 Admin Tambahan</p>
+                    <ul class="features-list">
+                        <li>10.000 Maximum Active Users</li>
+                        <li>7 Human Agents</li>
+                        <li>Unlimited AI Agents</li>
+                        <li>50.000 AI Responses</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" style="width: 100%; text-align: center;">Daftar</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>Enterprise</h3>
+                    <div class="price">Rp 5.799K <span>/month</span></div>
+                    <p class="pricing-subtitle">Setara 7-10 Admin Tambahan</p>
+                    <ul class="features-list">
+                        <li>30.000 Maximum Active Users</li>
+                        <li>10 Human Agents</li>
+                        <li>Unlimited AI Agents</li>
+                        <li>150.000 AI Responses</li>
+                    </ul>
+                    <a href="#" class="btn btn-secondary" style="width: 100%; text-align: center;">Daftar</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>Unlimited+</h3>
+                    <div class="price">Rp 15.799K <span>/month</span></div>
+                    <p class="pricing-subtitle">Setara 20-30 Admin Tambahan</p>
+                    <ul class="features-list">
+                        <li>Unlimited Active Users</li>
+                        <li>30 Human Agents</li>
+                        <li>Unlimited AI Agents</li>
+                        <li>500.000 AI Responses</li>
+                    </ul>
+                    <a href="#" class="btn btn-secondary" style="width: 100%; text-align: center;">Daftar</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <h2>Siap Transformasi Layanan Pelanggan Anda?</h2>
+        <p>Bergabung dengan ribuan bisnis yang sudah merasakan manfaat AI automation</p>
+        <div class="cta-buttons">
+            <a href="#" class="btn btn-white">Mulai Sekarang</a>
+            <a href="#" class="btn btn-outline-white">Hubungi Sales</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <div class="footer-logo-icon">💬</div>
+                        Test.AI
+                    </div>
+                    <p>Platform AI Customer Service terdepan di Indonesia. Tingkatkan efisiensi layanan pelanggan Anda dengan teknologi AI terkini.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">f</a>
+                        <a href="#" class="social-link">in</a>
+                        <a href="#" class="social-link">tw</a>
+                        <a href="#" class="social-link">ig</a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Produk</h4>
+                    <ul>
+                        <li><a href="#">CRM</a></li>
+                        <li><a href="#">AI Agent</a></li>
+                        <li><a href="#">Ticketing</a></li>
+                        <li><a href="#">Integration</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Perusahaan</h4>
+                    <ul>
+                        <li><a href="#">Tentang Kami</a></li>
+                        <li><a href="#">Karir</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Kontak</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Sumber Daya</h4>
+                    <ul>
+                        <li><a href="#">Dokumentasi</a></li>
+                        <li><a href="#">API</a></li>
+                        <li><a href="#">Tutorial</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Security</a></li>
+                        <li><a href="#">Compliance</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 Test.AI. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById('mobileNav');
+            nav.classList.toggle('active');
+        }
+
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            }
+        });
+    </script>
+</body>
+</html>
